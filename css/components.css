@@ -693,6 +693,16 @@
   .testimonials__nav {
     display: none;
   }
+  
+  .testimonial__quote {
+    font-size: var(--text-lg);
+  }
+  
+  .testimonial__quote::before {
+    left: -5px;
+    top: -15px;
+    font-size: 4rem;
+  }
 }
 
 
