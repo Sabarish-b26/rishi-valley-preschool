@@ -1,0 +1,163 @@
+/* ============================================
+   RISHI VALLEY PRE SCHOOL — Design Tokens
+   "Organic Warmth" Design System
+   ============================================ */
+
+:root {
+  /* ── Color Palette ── */
+  --forest-deep: #1a4a3a;
+  --forest-mid: #2d7a5e;
+  --forest-light: #4a9e7a;
+  --forest-pale: #e8f5ee;
+
+  --amber-warm: #e8a838;
+  --amber-light: #f5c862;
+  --amber-deep: #c48a20;
+
+  --cream: #fdf6e3;
+  --cream-dark: #f5ead0;
+  --cream-mid: #f9f0da;
+
+  --terracotta: #c4704b;
+  --terracotta-light: #e09070;
+
+  --sage: #b8cfc0;
+  --sage-light: #d4e5db;
+  --sage-dark: #8aab97;
+
+  --charcoal: #2c2c2c;
+  --charcoal-light: #555555;
+  --grey-mid: #888888;
+  --grey-light: #c4c4c4;
+  --white: #ffffff;
+  --black: #111111;
+
+  /* ── Semantic Colors ── */
+  --color-primary: var(--forest-mid);
+  --color-primary-dark: var(--forest-deep);
+  --color-primary-light: var(--forest-light);
+  --color-accent: var(--amber-warm);
+  --color-accent-hover: var(--amber-light);
+  --color-accent-dark: var(--amber-deep);
+  --color-secondary: var(--terracotta);
+  --color-bg: var(--cream);
+  --color-bg-alt: var(--cream-dark);
+  --color-text: var(--charcoal);
+  --color-text-light: var(--charcoal-light);
+  --color-text-muted: var(--grey-mid);
+  --color-surface: var(--white);
+  --color-border: var(--sage);
+
+  --color-success: #4caf50;
+  --color-error: #e74c3c;
+  --color-warning: var(--amber-warm);
+
+  /* ── Typography ── */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Nunito', 'Segoe UI', Tahoma, sans-serif;
+  --font-accent: 'Caveat', 'Comic Sans MS', cursive;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* Type Scale (Major Third — 1.25 ratio) */
+  --text-xs: clamp(0.7rem, 0.65rem + 0.25vw, 0.8rem);
+  --text-sm: clamp(0.8rem, 0.75rem + 0.3vw, 0.9rem);
+  --text-base: clamp(0.95rem, 0.9rem + 0.3vw, 1.05rem);
+  --text-md: clamp(1.05rem, 1rem + 0.35vw, 1.2rem);
+  --text-lg: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+  --text-xl: clamp(1.4rem, 1.25rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.25rem);
+  --text-3xl: clamp(2.1rem, 1.8rem + 1.5vw, 3rem);
+  --text-4xl: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+  --text-5xl: clamp(3rem, 2.5rem + 3vw, 5rem);
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.8;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.08em;
+
+  /* ── Spacing (8px base) ── */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-32: 8rem;     /* 128px */
+
+  --section-padding: clamp(var(--space-16), 10vw, var(--space-32));
+  --container-max: 1200px;
+  --container-narrow: 900px;
+  --container-wide: 1400px;
+  --container-padding: clamp(var(--space-4), 5vw, var(--space-8));
+
+  /* ── Shadows ── */
+  --shadow-sm: 0 1px 3px rgba(26, 74, 58, 0.08);
+  --shadow-md: 0 4px 12px rgba(26, 74, 58, 0.1);
+  --shadow-lg: 0 8px 30px rgba(26, 74, 58, 0.12);
+  --shadow-xl: 0 16px 50px rgba(26, 74, 58, 0.15);
+  --shadow-glow: 0 0 30px rgba(232, 168, 56, 0.25);
+  --shadow-card: 0 2px 16px rgba(26, 74, 58, 0.08);
+  --shadow-card-hover: 0 8px 32px rgba(26, 74, 58, 0.16);
+  --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+
+  /* ── Borders ── */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+  --radius-blob: 30% 70% 70% 30% / 30% 30% 70% 70%;
+
+  /* ── Transitions ── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  --duration-fast: 200ms;
+  --duration-normal: 350ms;
+  --duration-slow: 600ms;
+  --duration-slower: 900ms;
+
+  --transition-base: all var(--duration-normal) var(--ease-in-out-soft);
+  --transition-fast: all var(--duration-fast) var(--ease-in-out-soft);
+  --transition-slow: all var(--duration-slow) var(--ease-out-expo);
+  --transition-transform: transform var(--duration-normal) var(--ease-out-back);
+
+  /* ── Z-Index Scale ── */
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* ── Layout ── */
+  --nav-height: 80px;
+  --nav-height-scrolled: 64px;
+  --footer-gap: var(--space-16);
+}
+
+/* ── Dark mode preparation (optional future) ── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Tokens can be overridden here if dark mode is desired */
+  }
+}
