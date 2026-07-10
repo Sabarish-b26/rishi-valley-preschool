@@ -661,12 +661,21 @@
     display: grid;
     grid-template-columns: 64px 1fr;
     text-align: left;
-    gap: var(--space-4);
+    gap: 0 var(--space-4);
     align-items: start;
   }
 
   .admission-step__number {
     margin: 0;
+    grid-row: 1 / 3;
+  }
+
+  .admission-step__title {
+    grid-column: 2;
+  }
+
+  .admission-step__text {
+    grid-column: 2;
   }
 }
 
