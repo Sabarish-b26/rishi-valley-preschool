@@ -279,3 +279,18 @@ table {
   white-space: nowrap;
   border: 0;
 }
+
+
+/* ── Global Mobile Overflow Safeguard ── */
+@media (max-width: 768px) {
+  h1, h2, h3, h4, h5, h6, p, blockquote, span, div, a {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+  }
+  
+  img, svg, video, iframe {
+    max-width: 100%;
+    height: auto;
+  }
+}

@@ -687,8 +687,32 @@
 
 @media (max-width: 768px) {
   .testimonial {
-    padding: var(--space-6) var(--space-4);
+    padding: var(--space-4) var(--space-2);
+    width: 100%;
+    min-width: 100%;
+    box-sizing: border-box;
   }
+
+  .testimonials__nav {
+    display: none;
+  }
+  
+  .testimonial__quote {
+    font-size: var(--text-md);
+    line-height: var(--leading-normal);
+    width: 100%;
+    max-width: 100%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    margin: 0 auto;
+    padding: 0;
+  }
+  
+  .testimonial__quote::before {
+    display: none;
+  }
+}
+
 
   .testimonials__nav {
     display: none;
