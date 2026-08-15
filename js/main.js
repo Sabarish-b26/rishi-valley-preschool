@@ -184,4 +184,116 @@
     }, 250);
   });
 
+  /* ── Slideshow Logic ── */
+  function initSlideshow() {
+    const slideshow = document.getElementById('homeSlideshow');
+    if (!slideshow) return;
+
+    const slides = slideshow.querySelectorAll('.slideshow__slide');
+    const prevBtn = document.getElementById('slideshowPrev');
+    const nextBtn = document.getElementById('slideshowNext');
+    const dotsContainer = document.getElementById('slideshowDots');
+    
+    if (!slides.length) return;
+
+    let currentIndex = 0;
+    let slideInterval;
+    const intervalTime = 5000;
+
+    // Create dots
+    slides.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.classList.add('slideshow__dot');
+      dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+      dot.addEventListener('click', () => goToSlide(index));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = dotsContainer.querySelectorAll('.slideshow__dot');
+    
+    // Set initial active states
+    updateSlides();
+    startAutoPlay();
+
+    function updateSlides() {
+      slides.forEach((slide, index) => {
+        if (index === currentIndex) {
+          slide.classList.add('active');
+          slide.setAttribute('aria-hidden', 'false');
+          dots[index].classList.add('active');
+        } else {
+          slide.classList.remove('active');
+          slide.setAttribute('aria-hidden', 'true');
+          dots[index].classList.remove('active');
+        }
+      });
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % slides.length;
+      updateSlides();
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      updateSlides();
+    }
+
+    function goToSlide(index) {
+      currentIndex = index;
+      updateSlides();
+      resetAutoPlay();
+    }
+
+    function startAutoPlay() {
+      slideInterval = setInterval(nextSlide, intervalTime);
+    }
+
+    function resetAutoPlay() {
+      clearInterval(slideInterval);
+      startAutoPlay();
+    }
+
+    // Event Listeners
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        nextSlide();
+        resetAutoPlay();
+      });
+    }
+    
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        prevSlide();
+        resetAutoPlay();
+      });
+    }
+
+    // Pause on hover
+    slideshow.addEventListener('mouseenter', () => clearInterval(slideInterval));
+    slideshow.addEventListener('mouseleave', startAutoPlay);
+
+    // Touch Support (Swipe)
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    slideshow.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+      clearInterval(slideInterval);
+    }, {passive: true});
+
+    slideshow.addEventListener('touchend', e => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+      startAutoPlay();
+    }, {passive: true});
+
+    function handleSwipe() {
+      if (touchEndX < touchStartX - 50) nextSlide();
+      if (touchEndX > touchStartX + 50) prevSlide();
+    }
+  }
+
+  initSlideshow();
+
 })();
