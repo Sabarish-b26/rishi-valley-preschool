@@ -30,19 +30,25 @@
   function showError(field, errorId) {
     field.classList.add('error');
     field.classList.remove('valid');
+    field.setAttribute('aria-invalid', 'true');
     var errorEl = document.getElementById(errorId);
-    if (errorEl) errorEl.style.display = 'block';
+    if (errorEl) {
+      errorEl.setAttribute('role', 'alert');
+      errorEl.style.display = 'block';
+    }
   }
 
   function hideError(field, errorId) {
     field.classList.remove('error');
     field.classList.add('valid');
+    field.removeAttribute('aria-invalid');
     var errorEl = document.getElementById(errorId);
     if (errorEl) errorEl.style.display = 'none';
   }
 
   function clearValidation(field, errorId) {
     field.classList.remove('error', 'valid');
+    field.removeAttribute('aria-invalid');
     var errorEl = document.getElementById(errorId);
     if (errorEl) errorEl.style.display = 'none';
   }
@@ -126,12 +132,16 @@
       // Simulate submission
       var submitBtn = document.getElementById('contactSubmit');
       var successMsg = document.getElementById('contactSuccess');
+      if (!submitBtn || !successMsg) return;
+      var originalNodes = Array.prototype.slice.call(submitBtn.childNodes).map(function (n) { return n.cloneNode(true); });
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
 
       setTimeout(function () {
         submitBtn.style.display = 'none';
+        successMsg.setAttribute('role', 'status');
+        successMsg.setAttribute('aria-live', 'polite');
         successMsg.style.display = 'block';
         contactForm.reset();
 
@@ -145,7 +155,8 @@
         setTimeout(function () {
           submitBtn.style.display = '';
           submitBtn.disabled = false;
-          submitBtn.innerHTML = 'Send Message <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
+          submitBtn.textContent = '';
+          originalNodes.forEach(function (node) { submitBtn.appendChild(node.cloneNode(true)); });
           successMsg.style.display = 'none';
         }, 5000);
       }, 1200);
@@ -195,12 +206,16 @@
       // Simulate submission
       var submitBtn = document.getElementById('admissionSubmit');
       var successMsg = document.getElementById('admissionSuccess');
+      if (!submitBtn || !successMsg) return;
+      var originalNodes = Array.prototype.slice.call(submitBtn.childNodes).map(function (n) { return n.cloneNode(true); });
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'Submitting...';
 
       setTimeout(function () {
         submitBtn.style.display = 'none';
+        successMsg.setAttribute('role', 'status');
+        successMsg.setAttribute('aria-live', 'polite');
         successMsg.style.display = 'block';
         admissionForm.reset();
 
@@ -214,7 +229,8 @@
         setTimeout(function () {
           submitBtn.style.display = '';
           submitBtn.disabled = false;
-          submitBtn.innerHTML = 'Submit Enquiry <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>';
+          submitBtn.textContent = '';
+          originalNodes.forEach(function (node) { submitBtn.appendChild(node.cloneNode(true)); });
           successMsg.style.display = 'none';
         }, 5000);
       }, 1200);
