@@ -25,6 +25,8 @@ Multi-page static website for **Rishi Valley Pre School**, built with semantic H
 ├── contact.html
 ├── robots.txt                  # Crawler rules referencing sitemap.xml
 ├── sitemap.xml                 # XML sitemap covering all 6 HTML pages
+├── 404.html                    # Branded standalone 404 fallback page
+├── .editorconfig               # Formatting defaults (UTF-8, LF, 2 spaces)
 ├── css/
 │   ├── variables.css           # Design tokens ("Organic Warmth" palette, spacing, type)
 │   ├── base.css                # Reset, typography, and global defaults
