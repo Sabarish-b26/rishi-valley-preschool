@@ -13,7 +13,9 @@
   var lightboxPrev = document.getElementById('lightboxPrev');
   var lightboxNext = document.getElementById('lightboxNext');
 
-  if (!lightbox) return;
+  if (!lightbox || !lightboxImage) return;
+
+  lightbox.setAttribute('aria-hidden', 'true');
 
   var galleryItems = [];
   var currentImageIndex = 0;
@@ -28,14 +30,16 @@
     lightboxImage.src = galleryItems[index].src;
     lightboxImage.alt = galleryItems[index].alt;
     lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
 
-    // Trap focus
-    lightboxClose.focus();
+    // Focus close button
+    if (lightboxClose) lightboxClose.focus();
   }
 
   function closeLightbox() {
     lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     lightboxImage.src = '';
 
@@ -47,12 +51,14 @@
   }
 
   function nextImage() {
+    if (!galleryItems.length) return;
     currentImageIndex = (currentImageIndex + 1) % galleryItems.length;
     lightboxImage.src = galleryItems[currentImageIndex].src;
     lightboxImage.alt = galleryItems[currentImageIndex].alt;
   }
 
   function prevImage() {
+    if (!galleryItems.length) return;
     currentImageIndex = (currentImageIndex - 1 + galleryItems.length) % galleryItems.length;
     lightboxImage.src = galleryItems[currentImageIndex].src;
     lightboxImage.alt = galleryItems[currentImageIndex].alt;
@@ -124,8 +130,11 @@
         var category = this.getAttribute('data-filter');
 
         // Update active state
-        filterButtons.forEach(function (b) { b.classList.remove('active'); });
-        this.classList.add('active');
+        filterButtons.forEach(function (b) {
+          var isActive = b === btn;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
 
         // Filter gallery items
         document.querySelectorAll('.gallery-item').forEach(function (item) {
