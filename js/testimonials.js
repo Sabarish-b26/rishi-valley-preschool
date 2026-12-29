@@ -16,6 +16,7 @@
   var slides = track.querySelectorAll('.testimonial');
   var currentIndex = 0;
   var totalSlides = slides.length;
+  if (!totalSlides) return;
   var autoplayInterval = null;
   var autoplayDelay = 6000;
   var isDragging = false;
@@ -113,11 +114,12 @@
       goToSlide(currentIndex);
     }
     resetAutoplay();
-  });
+  }, { passive: true });
 
   /* ── Autoplay ── */
   function startAutoplay() {
-    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    stopAutoplay();
+    var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
     autoplayInterval = setInterval(nextSlide, autoplayDelay);
