@@ -32,8 +32,10 @@
   }
 
   function animateCounter(el) {
-    var target = parseInt(el.getAttribute('data-target'), 10);
+    var rawTarget = el.getAttribute('data-target');
     var isDecimal = el.getAttribute('data-decimal') === 'true';
+    var target = isDecimal ? parseFloat(rawTarget) : parseInt(rawTarget, 10);
+    if (!Number.isFinite(target)) return;
     var duration = 2000;
     var startTime = null;
 
