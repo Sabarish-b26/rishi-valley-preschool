@@ -36,13 +36,15 @@
     document.body.style.overflow = 'hidden';
   }
 
-  function closeMenu() {
+  function closeMenu(restoreFocus) {
     if (!navMenu || !navToggle) return;
+    var wasOpen = navMenu.classList.contains('open');
     navMenu.classList.remove('open');
     navToggle.classList.remove('open');
     navToggle.setAttribute('aria-expanded', 'false');
     if (navBackdrop) navBackdrop.classList.remove('visible');
     document.body.style.overflow = '';
+    if (wasOpen && restoreFocus) navToggle.focus();
   }
 
   if (navToggle) {
@@ -67,7 +69,7 @@
   // Close menu on Escape key
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && navMenu && navMenu.classList.contains('open')) {
-      closeMenu();
+      closeMenu(true);
     }
   });
 
@@ -76,9 +78,11 @@
     var currentPage = window.location.pathname.split('/').pop() || 'index.html';
     navLinks.forEach(function (link) {
       link.classList.remove('active');
+      link.removeAttribute('aria-current');
       var href = link.getAttribute('href');
       if (href === currentPage || (currentPage === '' && href === 'index.html')) {
         link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
       }
     });
   }
@@ -144,10 +148,19 @@
     var accordionHeaders = document.querySelectorAll('.accordion__header');
     if (!accordionHeaders.length) return;
 
-    accordionHeaders.forEach(function (header) {
+    accordionHeaders.forEach(function (header, idx) {
+      var item = header.closest('.accordion__item');
+      var content = item ? item.querySelector('.accordion__content') : null;
+      if (content && !content.id) {
+        content.id = 'accordion-panel-' + (idx + 1);
+      }
+      if (content) {
+        header.setAttribute('aria-controls', content.id);
+      }
+      header.setAttribute('aria-expanded', item && item.classList.contains('open') ? 'true' : 'false');
+
       header.addEventListener('click', function () {
-        var item = this.closest('.accordion__item');
-        var content = item.querySelector('.accordion__content');
+        if (!item || !content) return;
         var isOpen = item.classList.contains('open');
 
         // Close all accordion items in the same accordion
@@ -155,7 +168,9 @@
         if (accordion) {
           accordion.querySelectorAll('.accordion__item').forEach(function (otherItem) {
             otherItem.classList.remove('open');
+            var otherHeader = otherItem.querySelector('.accordion__header');
             var otherContent = otherItem.querySelector('.accordion__content');
+            if (otherHeader) otherHeader.setAttribute('aria-expanded', 'false');
             if (otherContent) otherContent.style.maxHeight = null;
           });
         }
@@ -163,6 +178,7 @@
         // Toggle current item
         if (!isOpen) {
           item.classList.add('open');
+          this.setAttribute('aria-expanded', 'true');
           content.style.maxHeight = content.scrollHeight + 'px';
         }
       });
@@ -196,20 +212,24 @@
     
     if (!slides.length) return;
 
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let currentIndex = 0;
-    let slideInterval;
+    let slideInterval = null;
     const intervalTime = 5000;
 
     // Create dots
-    slides.forEach((_, index) => {
-      const dot = document.createElement('button');
-      dot.classList.add('slideshow__dot');
-      dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
-      dot.addEventListener('click', () => goToSlide(index));
-      dotsContainer.appendChild(dot);
-    });
+    if (dotsContainer) {
+      slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.classList.add('slideshow__dot');
+        dot.setAttribute('aria-label', `Go to slide ${index + 1}`);
+        dot.addEventListener('click', () => goToSlide(index));
+        dotsContainer.appendChild(dot);
+      });
+    }
 
-    const dots = dotsContainer.querySelectorAll('.slideshow__dot');
+    const dots = dotsContainer ? dotsContainer.querySelectorAll('.slideshow__dot') : [];
     
     // Set initial active states
     updateSlides();
@@ -217,14 +237,12 @@
 
     function updateSlides() {
       slides.forEach((slide, index) => {
-        if (index === currentIndex) {
-          slide.classList.add('active');
-          slide.setAttribute('aria-hidden', 'false');
-          dots[index].classList.add('active');
-        } else {
-          slide.classList.remove('active');
-          slide.setAttribute('aria-hidden', 'true');
-          dots[index].classList.remove('active');
+        const active = index === currentIndex;
+        slide.classList.toggle('active', active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        if (dots[index]) {
+          dots[index].classList.toggle('active', active);
+          dots[index].setAttribute('aria-current', active ? 'true' : 'false');
         }
       });
     }
@@ -245,12 +263,20 @@
       resetAutoPlay();
     }
 
+    function stopAutoPlay() {
+      if (slideInterval) {
+        clearInterval(slideInterval);
+        slideInterval = null;
+      }
+    }
+
     function startAutoPlay() {
+      stopAutoPlay();
+      if (prefersReducedMotion) return;
       slideInterval = setInterval(nextSlide, intervalTime);
     }
 
     function resetAutoPlay() {
-      clearInterval(slideInterval);
       startAutoPlay();
     }
 
@@ -269,9 +295,13 @@
       });
     }
 
-    // Pause on hover
-    slideshow.addEventListener('mouseenter', () => clearInterval(slideInterval));
+    // Pause on hover and hidden tab
+    slideshow.addEventListener('mouseenter', stopAutoPlay);
     slideshow.addEventListener('mouseleave', startAutoPlay);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAutoPlay();
+      else startAutoPlay();
+    });
 
     // Touch Support (Swipe)
     let touchStartX = 0;
@@ -279,7 +309,7 @@
 
     slideshow.addEventListener('touchstart', e => {
       touchStartX = e.changedTouches[0].screenX;
-      clearInterval(slideInterval);
+      stopAutoPlay();
     }, {passive: true});
 
     slideshow.addEventListener('touchend', e => {
